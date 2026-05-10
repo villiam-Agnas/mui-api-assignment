@@ -15,7 +15,7 @@ export default function BasicCard({ apiUrl, title, slug }:BasicCardProps) {
   const [fact, setFact] = useState("Loading...")
   const [source, setSource] = useState("")
 
-  const getFact = async () => {
+  const getFact = async (): Promise<void> => {
     const response = await fetch(apiUrl)
     const data = await response.json()
 
