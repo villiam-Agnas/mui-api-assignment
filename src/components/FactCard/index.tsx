@@ -12,8 +12,8 @@ type BasicCardProps = {
 }
 
 export default function BasicCard({ apiUrl, title, slug }:BasicCardProps) {
-  const [fact, setFact] = useState("Loading...")
-  const [source, setSource] = useState("")
+  const [fact, setFact] = useState<string>("Loading...")
+  const [source, setSource] = useState<string>("")
 
   const getFact = async (): Promise<void> => {
     const response = await fetch(apiUrl)
@@ -35,7 +35,9 @@ export default function BasicCard({ apiUrl, title, slug }:BasicCardProps) {
         <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
           {title}
         </Typography>
-        <Typography variant="h5" component="div">
+        <Typography variant="h5" component="div" sx={{
+          overflowWrap: "break-word"
+        }}>
           {fact}
         </Typography>
       </CardContent>
